@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Message </title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.35)),
+        url("background.png") center center / cover no-repeat fixed;
+
+    overflow-x: hidden;
+    color: white;
+}
+
+/* MAIN MESSAGE BOX */
+
+.container {
+    width: min(90%, 570px);
+    padding: 45px 30px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1.5px solid rgba(255,225,225,0.8);
+    border-radius: 25px;
+
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+
+    animation: fadeIn 1.2s ease;
+}
+
+.heart {
+    font-size: 35px;
+    color: #ffd6df;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(27px, 5vw, 37px);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 20px;
+    font-style: italic;
+    color: #f8dce1;
+    margin-bottom: 28px;
+}
+
+/* BUTTON */
+
+button {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 50px;
+
+    background: #f6d0d8;
+    color: #302329;
+
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #ffe8ec;
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(255,210,220,0.4);
+}
+
+/* HIDDEN LETTER */
+
+.letter {
+    display: none;
+    margin-top: 30px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255,255,255,0.5);
+
+    font-size: 21px;
+    line-height: 1.8;
+    color: #fff6f5;
+
+    animation: fadeIn 1s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #ffd6df;
+    font-style: italic;
+    font-size: 22px;
+}
+
+/* DECORATIONS */
+
+.footer {
+    margin-top: 35px;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #f5dce0;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .container {
+        padding: 35px 20px;
+    }
+
+    .letter {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">♥</div>
+
+    <h1>A special message for you ♡</h1>
+
+    <p class="subtitle">
+        Click to open...
+    </p>
+
+    <button id="openButton" onclick="openLetter()">
+        Open Message ♡
+    </button>
+
+    <div class="letter" id="letter">
+
+        <!-- PUT YOUR PERSONAL MESSAGE HERE -->
+
+        Hi! First of all 
+        I made this little something for you.
+        I hope this brings a smile to your face.
+
+        I just wanted to remind you how thankful I am
+        For letting me admire you from afar. Also
+        I'm sorry if my little gestures isn't consistent
+        I didn't want to overwhelm you, Sorryy
+        I hope that you will still Like it.
+
+        <div class="signature">
+            The 1975, ♡
+        </div>
+
+    </div>
+
+    <div class="footer">
+        ♡ A LITTLE SOMETHING FOR YOU!
+    </div>
+
+</div>
+
+<script>
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+    const button = document.getElementById("openButton");
+
+    letter.classList.toggle("show");
+
+    if (letter.classList.contains("show")) {
+        button.innerHTML = "Close Message ♡";
+    } else {
+        button.innerHTML = "Open Message ♡";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
